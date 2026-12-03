@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C1726">
+  <title>Kontakt — Piotr Nowakowski | PNLEGAL</title>
+  <meta name="description" content="Kontakt do kancelarii PNLEGAL Piotr Nowakowski. Telefon: 515 09 43 90, e-mail: piotr.nowakowski@pnlegal.pl. Warszawa, Józefów oraz online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header class="band--dark">
+    <div class="frame page-hero-frame">
+      <nav class="top-nav" aria-label="Nawigacja główna">
+        <ul class="nav-list">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="zakres.html">Zakres</a></li>
+          <li><a href="sprawy.html">Sprawy</a></li>
+          <li><a href="o-mnie.html">O mnie</a></li>
+          <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="page-hero">
+        <h1 class="page-title">Kontakt</h1>
+        <p class="page-lead">
+          Wystarczy telefon albo kilka zdań o sytuacji. Wiadomości trafiają bezpośrednio do mnie — odpowiadam osobiście.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="band--light" aria-label="Dane kontaktowe i formularz">
+      <div class="frame section-frame">
+        <div class="contact-page-grid">
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <span class="contact-info-label">Telefon</span>
+              <p class="contact-info-value">
+                <a href="tel:+48515094390">515 09 43 90</a>
+              </p>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-label">E-mail</span>
+              <p class="contact-info-value">
+                <a href="mailto:piotr.nowakowski@pnlegal.pl">piotr.nowakowski@pnlegal.pl</a>
+              </p>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-label">Spotkania</span>
+              <p class="contact-info-value">Warszawa, Józefów oraz online</p>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-label">Kancelaria</span>
+              <p class="contact-info-value">
+                PNLEGAL Piotr Nowakowski<br>
+                ul. Polna 9a lok. 1, 05-420 Józefów
+              </p>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-label">Dane rejestrowe</span>
+              <p class="contact-info-value">
+                Radca prawny (OIRP Warszawa, WA-6369)<br>
+                Doradca restrukturyzacyjny (licencja nr 952)<br>
+                NIP 2910052609 · REGON 017339969
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="contact-form-heading">Napisz wiadomość</h2>
+
+            <form class="contact-form" id="contact-form">
+              <div class="field">
+                <label class="field-label" for="name">Imię i nazwisko</label>
+                <input class="field-input" id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="reply">E-mail lub telefon</label>
+                <input class="field-input" id="reply" name="reply" type="text" required>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="message">Krótki opis sytuacji</label>
+                <textarea class="field-textarea" id="message" name="message" rows="4" required></textarea>
+              </div>
+
+              <label class="consent-row">
+                <input type="checkbox" id="consent" required>
+                <span>
+                  Wyrażam zgodę na przetwarzanie moich danych osobowych przez PNLEGAL Piotr Nowakowski w celu udzielenia odpowiedzi na wiadomość.
+                </span>
+              </label>
+
+              <div class="form-actions">
+                <button class="btn-navy" type="submit">Wyślij wiadomość</button>
+              </div>
+
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="band--dark">
+    <div class="frame footer-frame">
+      <div class="site-footer" style="border-top: none; padding-top: 12px;">
+        PNLEGAL Piotr Nowakowski · NIP 2910052609 · REGON 017339969 · Treści mają charakter informacyjny i nie stanowią porady prawnej.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+      if (!form || !status) return;
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = 'To jest statyczny podgląd portfolio — formularz nie jest jeszcze podpięty do poczty. W pilnej sprawie zadzwoń pod 515 09 43 90 lub napisz bezpośrednio na piotr.nowakowski@pnlegal.pl.';
+        status.classList.add('is-visible');
+      });
+    })();
+  </script>
+
+</body>
+</html>
