@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=60">
 </head>
 <body>
 
@@ -18,8 +18,25 @@
       <nav class="top-nav" aria-label="Nawigacja główna">
         <ul class="nav-list">
           <li><a href="index.html">Start</a></li>
-          <li><a href="zakres.html" aria-current="page">Zakres</a></li>
-          <li><a href="sprawy.html">Sprawy</a></li>
+          <li class="nav-item--has-menu">
+            <a class="nav-trigger" href="zakres.html" aria-current="page">Zakres<span class="nav-caret" aria-hidden="true"></span></a>
+            <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-zakres" aria-label="Pokaż podstrony: Zakres"></button>
+            <ul class="nav-dropdown" id="nav-sub-zakres">
+              <li><a href="zakres/kryzys-i-restrukturyzacja.html">Kryzys finansowy i restrukturyzacja</a></li>
+              <li><a href="zakres/syndycy-i-zarzadcy.html">Wsparcie syndyków i zarządców</a></li>
+              <li><a href="zakres/spory-i-majatek.html">Spory sądowe i odzyskiwanie majątku</a></li>
+              <li><a href="zakres/technologie-i-bezpieczenstwo.html">Bezpieczeństwo i technologie</a></li>
+            </ul>
+          </li>
+          <li class="nav-item--has-menu">
+            <a class="nav-trigger" href="sprawy.html">Sprawy<span class="nav-caret" aria-hidden="true"></span></a>
+            <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-sprawy" aria-label="Pokaż podstrony: Sprawy"></button>
+            <ul class="nav-dropdown" id="nav-sub-sprawy">
+              <li><a href="sprawy/telekomunikacja.html">Telekomunikacja</a></li>
+              <li><a href="sprawy/hutnictwo.html">Hutnictwo</a></li>
+              <li><a href="sprawy/budownictwo.html">Budownictwo</a></li>
+            </ul>
+          </li>
           <li><a href="o-mnie.html">O mnie</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
@@ -43,7 +60,7 @@
           <!-- 01 Kryzys finansowy i restrukturyzacja -->
           <article class="split-band">
             <div class="split-visual split-visual-square" aria-hidden="true">
-              <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="presentation">
+              <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="presentation">
                 <defs>
                   <linearGradient id="z1-bg" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#0E1B2E"/>
@@ -80,7 +97,6 @@
             </div>
 
             <div class="split-copy">
-              <span class="split-kicker">01</span>
               <h2 class="section-heading">Kryzys finansowy i restrukturyzacja</h2>
               <p>
                 Pomagam zarządom i właścicielom firm ocenić rzeczywisty stan przedsiębiorstwa, ograniczyć osobiste ryzyko oraz poukładać porozumienie z wierzycielami — tak, by firma mogła dalej działać.
@@ -94,7 +110,7 @@
           <!-- 02 Wsparcie syndyków i zarządców -->
           <article class="split-band split-band--reverse">
             <div class="split-visual split-visual-square" aria-hidden="true">
-              <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="presentation">
+              <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="presentation">
                 <defs>
                   <linearGradient id="z2-bg" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#0B1626"/>
@@ -119,7 +135,6 @@
             </div>
 
             <div class="split-copy">
-              <span class="split-kicker">02</span>
               <h2 class="section-heading">Wsparcie syndyków i zarządców</h2>
               <p>
                 Od kilkunastu lat jestem zapleczem prawnym dla osób prowadzących upadłości i restrukturyzacje. Przejmuję czasochłonne wątki — analizy, pisma procesowe, rozmowy z bankami i sprzedaż majątku.
@@ -133,7 +148,7 @@
           <!-- 03 Spory sądowe i odzyskiwanie majątku -->
           <article class="split-band">
             <div class="split-visual split-visual-square" aria-hidden="true">
-              <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="presentation">
+              <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="presentation">
                 <defs>
                   <linearGradient id="z3-bg" x1="0" y1="0" x2="0.9" y2="1">
                     <stop offset="0%" stop-color="#152740"/>
@@ -158,7 +173,6 @@
             </div>
 
             <div class="split-copy">
-              <span class="split-kicker">03</span>
               <h2 class="section-heading">Spory sądowe i odzyskiwanie majątku</h2>
               <p>
                 Prowadzę wielowątkowe spory między firmami, rozliczenia dużych inwestycji i działania nastawione na odzyskanie majątku spółki — od ułożenia strategii po salę sądową i ugody.
@@ -172,7 +186,7 @@
           <!-- 04 Bezpieczeństwo i technologie -->
           <article class="split-band split-band--reverse">
             <div class="split-visual split-visual-square" aria-hidden="true">
-              <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="presentation">
+              <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="presentation">
                 <defs>
                   <linearGradient id="z4-bg" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#0B1626"/>
@@ -196,7 +210,6 @@
             </div>
 
             <div class="split-copy">
-              <span class="split-kicker">04</span>
               <h2 class="section-heading">Bezpieczeństwo i technologie</h2>
               <p>
                 Trudna sytuacja finansowa nie zawiesza ochrony danych ani obowiązków związanych z cyberbezpieczeństwem. Pomagam uporządkować ten obszar przed zmianami w spółce lub sprzedażą przedsiębiorstwa.
@@ -219,12 +232,11 @@
         <h2 class="closing-cta-title">Chcesz omówić konkretną sprawę?</h2>
         <a class="btn-navy" href="kontakt.html">Umów rozmowę</a>
       </div>
-
-      <div class="site-footer">
-        PNLEGAL Piotr Nowakowski · NIP 2910052609 · REGON 017339969 · Treści mają charakter informacyjny i nie stanowią porady prawnej.
-      </div>
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
+  <script src="./nav.js?v=12" defer></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=60">
 </head>
 <body>
 
@@ -18,8 +18,25 @@
       <nav class="top-nav" aria-label="Nawigacja główna">
         <ul class="nav-list">
           <li><a href="index.html">Start</a></li>
-          <li><a href="zakres.html">Zakres</a></li>
-          <li><a href="sprawy.html">Sprawy</a></li>
+          <li class="nav-item--has-menu">
+            <a class="nav-trigger" href="zakres.html">Zakres<span class="nav-caret" aria-hidden="true"></span></a>
+            <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-zakres" aria-label="Pokaż podstrony: Zakres"></button>
+            <ul class="nav-dropdown" id="nav-sub-zakres">
+              <li><a href="zakres/kryzys-i-restrukturyzacja.html">Kryzys finansowy i restrukturyzacja</a></li>
+              <li><a href="zakres/syndycy-i-zarzadcy.html">Wsparcie syndyków i zarządców</a></li>
+              <li><a href="zakres/spory-i-majatek.html">Spory sądowe i odzyskiwanie majątku</a></li>
+              <li><a href="zakres/technologie-i-bezpieczenstwo.html">Bezpieczeństwo i technologie</a></li>
+            </ul>
+          </li>
+          <li class="nav-item--has-menu">
+            <a class="nav-trigger" href="sprawy.html">Sprawy<span class="nav-caret" aria-hidden="true"></span></a>
+            <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-sprawy" aria-label="Pokaż podstrony: Sprawy"></button>
+            <ul class="nav-dropdown" id="nav-sub-sprawy">
+              <li><a href="sprawy/telekomunikacja.html">Telekomunikacja</a></li>
+              <li><a href="sprawy/hutnictwo.html">Hutnictwo</a></li>
+              <li><a href="sprawy/budownictwo.html">Budownictwo</a></li>
+            </ul>
+          </li>
           <li><a href="o-mnie.html" aria-current="page">O mnie</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
@@ -55,59 +72,42 @@
       </div>
     </section>
 
-    <section class="band--light" aria-label="Uprawnienia i wykształcenie">
+    <section class="band--light" aria-labelledby="creds-heading">
       <div class="frame section-frame">
-        <div class="credentials-grid">
+        <h2 class="section-heading creds-heading" id="creds-heading">Uprawnienia i wykształcenie</h2>
 
-          <article class="credential-col">
-            <span class="credential-kicker">01</span>
-            <h2 class="credential-title">Radca prawny</h2>
-            <p class="credential-line">OIRP Warszawa · WA-6369</p>
-            <p class="credential-line">Praktyka od 2001 roku · wpis od 2007</p>
-          </article>
+        <div class="creds">
+          <a class="cred" href="zakres.html">
+            <span class="cred-label">Radca prawny</span>
+            <span class="cred-figure">WA-6369</span>
+            <span class="cred-note">OIRP Warszawa · praktyka od 2001&nbsp;r., wpis od 2007&nbsp;r.</span>
+            <span class="cred-more">Zakres praktyki <span class="cred-arrow" aria-hidden="true">→</span></span>
+          </a>
 
-          <article class="credential-col">
-            <span class="credential-kicker">02</span>
-            <h2 class="credential-title">Doradca restrukturyzacyjny</h2>
-            <p class="credential-line">Licencja nr 952</p>
-            <p class="credential-line">Od 2009 r. w upadłościach i restrukturyzacjach</p>
-            <a class="text-link" href="zakres/syndycy-i-zarzadcy.html">Zobacz zakres →</a>
-          </article>
+          <a class="cred" href="zakres/syndycy-i-zarzadcy.html">
+            <span class="cred-label">Doradca restrukturyzacyjny</span>
+            <span class="cred-figure">Nr 952</span>
+            <span class="cred-note">Licencja doradcy · od 2009&nbsp;r. w upadłościach i restrukturyzacjach</span>
+            <span class="cred-more">Syndycy i zarządcy <span class="cred-arrow" aria-hidden="true">→</span></span>
+          </a>
 
-          <article class="credential-col">
-            <span class="credential-kicker">03</span>
-            <h2 class="credential-title">Wykształcenie</h2>
-            <p class="credential-line">Prawo · Uniwersytet Warszawski</p>
-            <p class="credential-line">Prawo Nowoczesnych Technologii · ALK</p>
-            <a class="text-link" href="zakres/technologie-i-bezpieczenstwo.html">Technologie i bezpieczeństwo →</a>
-          </article>
-
+          <a class="cred" href="zakres/technologie-i-bezpieczenstwo.html">
+            <span class="cred-label">Wykształcenie</span>
+            <span class="cred-figure">UW · ALK</span>
+            <span class="cred-note">Prawo (Uniwersytet Warszawski) · Prawo Nowoczesnych Technologii (ALK)</span>
+            <span class="cred-more">Technologie <span class="cred-arrow" aria-hidden="true">→</span></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="band--dark" aria-label="Rekomendacja">
-      <div class="frame quote-frame">
-        <div class="quote-inner">
-          <div class="quote-emblem" aria-hidden="true">WO</div>
-          <blockquote class="quote-text">
-            „Na szczególne podkreślenie zasługuje jego umiejętność pracy przy sprawach złożonych, wielowątkowych i wymagających pogłębionej analizy prawnej. Przygotowywane dokumenty cechowały się wysokim poziomem merytorycznym, przejrzystą argumentacją oraz praktycznym podejściem do ochrony interesów spółki i wierzycieli.”
-          </blockquote>
-          <p class="quote-author">Wiesław Ostrowski</p>
-          <p class="quote-role">Doradca restrukturyzacyjny</p>
-        </div>
-      </div>
-    </section>
 
   </main>
 
-  <footer class="band--dark">
-    <div class="frame footer-frame">
-      <div class="site-footer">
-        PNLEGAL Piotr Nowakowski · NIP 2910052609 · REGON 017339969 · Treści mają charakter informacyjny i nie stanowią porady prawnej.
-      </div>
-    </div>
-  </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
+
+  <script src="./nav.js?v=12" defer></script>
 </body>
 </html>

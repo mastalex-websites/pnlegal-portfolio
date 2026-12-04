@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=60">
 </head>
 <body>
 
@@ -18,8 +18,25 @@
       <nav class="top-nav" aria-label="Nawigacja główna">
         <ul class="nav-list">
           <li><a href="../index.html">Start</a></li>
-          <li><a href="../zakres.html">Zakres</a></li>
-          <li><a href="../sprawy.html" aria-current="page">Sprawy</a></li>
+          <li class="nav-item--has-menu">
+            <a class="nav-trigger" href="../zakres.html">Zakres<span class="nav-caret" aria-hidden="true"></span></a>
+            <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-zakres" aria-label="Pokaż podstrony: Zakres"></button>
+            <ul class="nav-dropdown" id="nav-sub-zakres">
+              <li><a href="../zakres/kryzys-i-restrukturyzacja.html">Kryzys finansowy i restrukturyzacja</a></li>
+              <li><a href="../zakres/syndycy-i-zarzadcy.html">Wsparcie syndyków i zarządców</a></li>
+              <li><a href="../zakres/spory-i-majatek.html">Spory sądowe i odzyskiwanie majątku</a></li>
+              <li><a href="../zakres/technologie-i-bezpieczenstwo.html">Bezpieczeństwo i technologie</a></li>
+            </ul>
+          </li>
+          <li class="nav-item--has-menu">
+            <a class="nav-trigger" href="../sprawy.html" aria-current="page">Sprawy<span class="nav-caret" aria-hidden="true"></span></a>
+            <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-sprawy" aria-label="Pokaż podstrony: Sprawy"></button>
+            <ul class="nav-dropdown" id="nav-sub-sprawy">
+              <li><a href="../sprawy/telekomunikacja.html" aria-current="page">Telekomunikacja</a></li>
+              <li><a href="../sprawy/hutnictwo.html">Hutnictwo</a></li>
+              <li><a href="../sprawy/budownictwo.html">Budownictwo</a></li>
+            </ul>
+          </li>
           <li><a href="../o-mnie.html">O mnie</a></li>
           <li><a href="../kontakt.html">Kontakt</a></li>
         </ul>
@@ -40,7 +57,7 @@
       <div class="frame section-frame">
         <div class="split-band">
           <div class="split-visual split-visual-portrait" aria-hidden="true">
-            <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="presentation">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="presentation">
               <defs>
                 <linearGradient id="st1-bg" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#0B1626"/>
@@ -67,7 +84,6 @@
           </div>
 
           <div class="split-copy">
-            <span class="split-kicker">Od 2017 roku · ok. 800 wierzycieli</span>
             <h2 class="section-heading">Wieloletnia restrukturyzacja</h2>
             <p>
               Od dziewięciu lat koordynuję obsługę prawną operatora infrastruktury światłowodowej w jednej z najdłużej trwających restrukturyzacji w kraju. Skala sprawy obejmuje kilkuset wierzycieli, wieloetapowe rozmowy z sektorem bankowym oraz porozumienie zakładające zamianę długów na akcje spółki.
@@ -85,7 +101,7 @@
         <div class="tree-nav">
           <a class="tree-nav-link" href="../zakres/kryzys-i-restrukturyzacja.html">
             <span class="tree-nav-kicker">Powiązany obszar</span>
-            <span class="tree-nav-title">Kryzys finansowy i restrukturyzacja <span class="tree-nav-arrow" aria-hidden="true">→</span></span>
+            <span class="tree-nav-title"><span class="tree-nav-arrow tree-nav-arrow--back" aria-hidden="true">←</span>Kryzys finansowy i restrukturyzacja</span>
           </a>
 
           <a class="tree-nav-link" href="hutnictwo.html">
@@ -104,12 +120,11 @@
         <h2 class="closing-cta-title">Chcesz porozmawiać o podobnym projekcie?</h2>
         <a class="btn-navy" href="../kontakt.html">Umów rozmowę</a>
       </div>
-
-      <div class="site-footer">
-        PNLEGAL Piotr Nowakowski · NIP 2910052609 · REGON 017339969 · Treści mają charakter informacyjny i nie stanowią porady prawnej.
-      </div>
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
+  <script src="../nav.js?v=12" defer></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
 
   --font-display: 'Jost', 'Segoe UI Light', 'Helvetica Neue', sans-serif;
   --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --frame-max: 1320px;
+  --frame-max: 1560px;
   --frame-pad: clamp(20px, 4vw, 56px);
 }
 
@@ -101,7 +101,7 @@ h1, h2, h3, p, blockquote, figure {
 
 .top-nav {
   position: relative;
-  z-index: 4;
+  z-index: 40;
   border-top: 1px solid var(--hairline-dark);
   border-bottom: 1px solid var(--hairline-dark);
   padding: 18px 0;
@@ -118,7 +118,11 @@ h1, h2, h3, p, blockquote, figure {
   padding: 0;
 }
 
-.nav-list a {
+.nav-list > li {
+  position: relative;
+}
+
+.nav-list > li > a {
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 400;
@@ -128,16 +132,108 @@ h1, h2, h3, p, blockquote, figure {
   transition: color 0.25s ease;
 }
 
-.nav-list a:hover,
-.nav-list a:focus-visible {
+.nav-list > li > a:hover,
+.nav-list > li > a:focus-visible {
   color: var(--ink-light);
   outline: none;
 }
 
-.nav-list a[aria-current="page"] {
+.nav-list > li > a[aria-current="page"] {
   color: var(--ink-light);
   padding-bottom: 4px;
   border-bottom: 1px solid rgba(245, 247, 250, 0.55);
+}
+
+.nav-item--has-menu {
+  position: relative;
+}
+
+.nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-caret {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -2px;
+  opacity: 0.75;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-item--has-menu:hover .nav-caret,
+.nav-item--has-menu:focus-within .nav-caret {
+  transform: rotate(-135deg);
+  margin-top: 2px;
+  opacity: 1;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 290px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 10px 0;
+  background-color: #0F1D30;
+  border: 1px solid var(--hairline-dark);
+  box-shadow: 0 20px 48px rgba(4, 10, 18, 0.55);
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.nav-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+.nav-item--has-menu:hover .nav-dropdown,
+.nav-item--has-menu:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 10px 22px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-align: left;
+  color: var(--ink-light-muted);
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-dropdown a:hover,
+.nav-dropdown a:focus-visible {
+  color: var(--ink-light);
+  background-color: rgba(245, 247, 250, 0.04);
+  outline: none;
+}
+
+.nav-dropdown a[aria-current="page"] {
+  color: var(--ink-light);
+  border-bottom: none;
+  background-color: rgba(245, 247, 250, 0.05);
 }
 
 .hero-stage {
@@ -1665,8 +1761,7 @@ h1, h2, h3, p, blockquote, figure {
 
   .stats-strip,
   .detail-section-grid,
-  .two-col-clean,
-  .tree-nav {
+  .two-col-clean {
     grid-template-columns: 1fr;
   }
 
@@ -1686,12 +1781,6 @@ h1, h2, h3, p, blockquote, figure {
     border-top: 1px solid var(--hairline-light);
   }
 
-  .tree-nav-link:last-child {
-    text-align: left;
-    align-items: flex-start;
-    border-left: none;
-    border-top: 1px solid var(--hairline-dark);
-  }
 
   .editorial-row--link {
     margin-left: 0;
@@ -1713,8 +1802,2289 @@ h1, h2, h3, p, blockquote, figure {
     gap: 10px 16px;
   }
 
-  .nav-list a {
+  .nav-list > li > a {
     font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .nav-dropdown {
+    min-width: 240px;
+    max-width: calc(100vw - 32px);
+  }
+
+  .nav-dropdown a {
+    white-space: normal;
+  }
+}
+
+/* ================= MOBILE: MENU (hamburger) ================= */
+.nav-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  /* Pasek menu przyklejony do góry ekranu przy przewijaniu.
+     Bez backdrop-filter: tworzyłby blok zawierający i przycinał nakładkę menu. */
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 10px var(--frame-pad);
+    border-top: none;
+    background-color: rgba(12, 23, 38, 0.96);
+  }
+
+  .hero-frame,
+  .page-hero-frame {
+    padding-top: 65px;
+  }
+
+  .nav-bar {
+    position: relative;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    color: var(--ink-light);
+  }
+
+  .nav-brand span {
+    color: var(--ink-light-muted);
+    font-weight: 300;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-right: -8px;
+    padding: 0 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-light);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-toggle-icon {
+    position: relative;
+    width: 22px;
+    height: 10px;
+  }
+
+  .nav-toggle-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transition: transform 0.3s ease, top 0.3s ease;
+  }
+
+  .nav-toggle-icon span:first-child { top: 0; }
+  .nav-toggle-icon span:last-child { top: 9px; }
+
+  .top-nav.is-open .nav-toggle-icon span:first-child {
+    top: 4.5px;
+    transform: rotate(45deg);
+  }
+
+  .top-nav.is-open .nav-toggle-icon span:last-child {
+    top: 4.5px;
+    transform: rotate(-45deg);
+  }
+
+  /* Pełnoekranowa nakładka z linkami */
+  .nav-list {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 96px 24px 48px;
+    background-color: var(--navy-950);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .top-nav.is-open .nav-list {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-list > li > a {
+    display: inline-block;
+    padding: 12px 8px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+  }
+
+  .nav-list > li > a[aria-current="page"] {
+    padding-bottom: 8px;
+  }
+
+  html.nav-locked,
+  html.nav-locked body {
+    overflow: hidden;
+  }
+}
+
+/* ================= MOBILE: WYŚRODKOWANE TEKSTY ================= */
+@media (max-width: 820px) {
+  .practice-copy,
+  .about-content,
+  .split-copy,
+  .case-feature-body,
+  .about-editorial-copy,
+  .two-col-cell,
+  .credential-col,
+  .editorial-row,
+  .pillar-item,
+  .contact-info-list,
+  .contact-form-heading {
+    text-align: center;
+  }
+
+  .practice-copy p,
+  .split-copy p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-panel {
+    justify-content: center;
+  }
+
+  .about-content {
+    margin: 0 auto;
+  }
+
+  .about-rule {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .case-feature-meta {
+    justify-content: center;
+  }
+
+  .editorial-more,
+  .pillar-more,
+  .split-link {
+    justify-content: center;
+  }
+
+  .page-hero {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Poprzedni / następny: dwie kolumny obok siebie, lewa do lewej, prawa do prawej */
+  .tree-nav-link,
+  .tree-nav-link:last-child {
+    padding: 22px 24px;
+    text-align: center;
+    align-items: center;
+  }
+
+  /* Strzałka stoi za tekstem, ale nie liczy się do wyśrodkowania:
+     absolutna bez przesunięć zostaje w miejscu, gdzie kończy się tekst */
+  .tree-nav-arrow {
+    position: absolute;
+    margin-left: 5px;
+  }
+
+  .tree-nav-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .tree-nav-title {
+    font-size: clamp(0.7rem, 3.5vw, 0.88rem);
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .contact-link-secondary {
+    font-size: 14px;
+    word-break: break-word;
+  }
+
+  .about-photo-panel {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-title {
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .section-heading {
+    letter-spacing: 0.08em;
+  }
+
+  .btn-navy {
+    padding: 15px 26px;
+  }
+}
+
+@media (max-width: 820px) {
+  .field {
+    text-align: center;
+  }
+
+  .field-input,
+  .field-textarea {
+    text-align: center;
+    font-size: 16px; /* iOS nie powiększa strony przy fokusie */
+  }
+
+  .form-actions {
+    text-align: center;
+  }
+}
+
+/* ================= MOBILE: HERO ================= */
+@media (max-width: 760px) {
+  /* Hero = jeden ekran telefonu, portret wypełnia go od paska menu w dół */
+  .hero-frame {
+    min-height: 560px;
+    min-height: min(100svh, 760px);
+  }
+
+  .hero-stage {
+    padding-top: 220px;
+    padding-bottom: 36px;
+  }
+
+  .hero-portrait-wrap {
+    top: 16px;
+  }
+
+  .hero-portrait {
+    height: 100%;
+    max-width: none;
+  }
+
+  .hero-glow {
+    top: 34%;
+  }
+
+  .hero-scrim {
+    height: 52%;
+  }
+
+  .hero-kicker {
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    margin-bottom: 22px;
+  }
+
+  /* Podstrony: mniej pustego miejsca nad i pod tytułem */
+  .page-hero {
+    padding: 36px 0 44px;
+  }
+
+  .page-title {
+    margin-bottom: 14px;
+  }
+
+  .page-lead {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+/* ================= MIKROINTERAKCJE ================= */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* 1. Treść wjeżdża przy przewijaniu (klasy dokłada nav.js; bez JS wszystko widać) */
+.reveal-ready .rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s var(--ease-out) var(--rv-delay, 0ms),
+    transform 0.8s var(--ease-out) var(--rv-delay, 0ms),
+    background-color 0.25s ease;
+}
+
+.reveal-ready .rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 2. Wejście hero i nagłówków podstron przy załadowaniu */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes portrait-in {
+  from { opacity: 0; transform: scale(1.035); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-portrait {
+  transform-origin: 50% 100%;
+  animation: portrait-in 1.4s var(--ease-out) both;
+}
+
+.hero-kicker,
+.hero-title,
+.hero-content .btn-navy,
+.page-title,
+.page-lead {
+  animation: rise-in 0.9s var(--ease-out) both;
+}
+
+.hero-kicker { animation-delay: 0.25s; }
+.hero-title { animation-delay: 0.38s; }
+.hero-content .btn-navy { animation-delay: 0.52s; }
+.page-title { animation-delay: 0.1s; }
+.page-lead { animation-delay: 0.22s; }
+
+/* 3. Przyciski: uniesienie, cień, wciśnięcie */
+.btn-navy {
+  transition: background-color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+
+.btn-navy:hover,
+.btn-navy:focus-visible {
+  box-shadow: 0 10px 24px rgba(8, 16, 28, 0.35);
+}
+
+.btn-navy:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+  transition-duration: 0.08s;
+}
+
+/* 4. Linki tekstowe: linia dorysowuje się w kolorze akcentu */
+.text-link,
+.contact-link-secondary {
+  position: relative;
+}
+
+.text-link::after,
+.contact-link-secondary::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after,
+.contact-link-secondary:hover::after,
+.contact-link-secondary:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.text-link:active,
+.contact-link-primary:active,
+.contact-link-secondary:active {
+  opacity: 0.7;
+}
+
+/* 5. Nawigacja (desktop): podkreślenie rośnie od środka */
+@media (min-width: 761px) {
+  .nav-list > li > a {
+    position: relative;
+    display: inline-block;
+  }
+
+  .nav-list > li > a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1px;
+    background-color: rgba(245, 247, 250, 0.55);
+    transform: scaleX(0);
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .nav-list > li > a:hover::after,
+  .nav-list > li > a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .nav-list > li > a[aria-current="page"]::after {
+    display: none;
+  }
+}
+
+/* 6. Menu mobilne: linki wjeżdżają po kolei, pasek dostaje cień po przewinięciu */
+@media (max-width: 760px) {
+  .top-nav {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .top-nav.is-scrolled {
+    box-shadow: 0 8px 24px rgba(4, 10, 18, 0.45);
+    border-bottom-color: transparent;
+  }
+
+  .nav-list > li {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+
+  .top-nav.is-open .nav-list > li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .top-nav.is-open .nav-list > li:nth-child(1) { transition-delay: 0.06s; }
+  .top-nav.is-open .nav-list > li:nth-child(2) { transition-delay: 0.11s; }
+  .top-nav.is-open .nav-list > li:nth-child(3) { transition-delay: 0.16s; }
+  .top-nav.is-open .nav-list > li:nth-child(4) { transition-delay: 0.21s; }
+  .top-nav.is-open .nav-list > li:nth-child(5) { transition-delay: 0.26s; }
+
+  .nav-list > li > a:active {
+    color: var(--ink-light);
+    opacity: 0.6;
+  }
+
+  .nav-toggle:active .nav-toggle-icon {
+    transform: scale(0.85);
+  }
+
+  .nav-toggle-icon {
+    transition: transform 0.15s ease;
+  }
+}
+
+/* 7. Karty i grafiki: delikatny zoom grafiki w kadrze */
+.case-art svg,
+.case-feature-art svg,
+.split-visual svg,
+.practice-art svg {
+  transition: transform 0.9s var(--ease-out);
+}
+
+.case-card-link:hover .case-art svg,
+.case-card-link:focus-visible .case-art svg,
+.case-feature-art-link:hover svg,
+.case-feature-art-link:focus-visible svg {
+  transform: scale(1.05);
+}
+
+.case-card-link:active,
+.case-feature-art-link:active {
+  transform: scale(0.985);
+  transition-duration: 0.1s;
+}
+
+.case-title {
+  transition: letter-spacing 0.4s var(--ease-out);
+}
+
+.case-card-link:hover .case-title {
+  letter-spacing: 0.2em;
+}
+
+.about-photo-panel img {
+  transition: transform 1.2s var(--ease-out);
+}
+
+.about-photo-panel:hover img {
+  transform: scale(1.03);
+}
+
+/* 8. Wiersze i linki „dalej”: strzałka i tło reagują też na dotyk */
+.editorial-row--link:active,
+.tree-nav-link:active,
+.timeline-row--link:active {
+  background-color: rgba(127, 145, 170, 0.08);
+}
+
+.tree-nav-link:active .tree-nav-arrow,
+.editorial-row--link:active .editorial-more-arrow {
+  transform: translateX(4px);
+}
+
+/* 9. Formularz: linia pola rozjeżdża się w kolorze akcentu przy fokusie */
+.field {
+  position: relative;
+}
+
+.field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--navy-accent);
+  transform: scaleX(0);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.field:focus-within::after {
+  transform: scaleX(1);
+}
+
+.field-label {
+  transition: color 0.25s ease;
+}
+
+.field:focus-within .field-label {
+  color: var(--navy-accent);
+}
+
+/* 10. Cytat: emblemat lekko się obraca, gdy blok wjedzie */
+.quote-emblem {
+  transition: transform 1s var(--ease-out) 0.3s, border-color 0.6s ease 0.3s;
+}
+
+.reveal-ready .quote-inner.rv .quote-emblem {
+  transform: rotate(-90deg) scale(0.8);
+}
+
+.reveal-ready .quote-inner.rv.is-in .quote-emblem {
+  transform: none;
+  border-color: rgba(245, 247, 250, 0.3);
+}
+
+/* Szacunek dla ustawień „ogranicz ruch” */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ================= O MNIE: KARTY UPRAWNIEŃ ================= */
+/* Każde uprawnienie to osobna karta; najważniejszy fakt (numer, uczelnia)
+   jest wyraźniejszy, szczegół pod nim cichszy. */
+.credential-col {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid var(--hairline-light);
+  border-top: 2px solid var(--navy-accent);
+  padding: 30px 26px 28px;
+  box-shadow: 0 14px 36px -22px rgba(14, 27, 46, 0.35);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+}
+
+/* druga reguła przebija .rv.is-in { transform: none } */
+.credential-col:hover,
+.reveal-ready .credential-col.rv.is-in:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px -22px rgba(14, 27, 46, 0.45);
+}
+
+.credential-title {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+}
+
+.credential-title::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin-top: 14px;
+  background-color: var(--navy-accent);
+}
+
+.credential-line:first-of-type {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--ink-dark);
+}
+
+.credential-line + .credential-line {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.credential-col .text-link {
+  margin-top: 22px;
+}
+
+@media (max-width: 820px) {
+  .credentials-grid {
+    gap: 16px;
+  }
+
+  .credential-col {
+    padding: 28px 20px 26px;
+  }
+
+  .credential-title::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ================= MOBILE: ZDJĘCIA ================= */
+@media (max-width: 760px) {
+  /* Kolorowy portret w hero: bez filtrów, naturalne barwy */
+  .hero-portrait {
+    filter: none;
+  }
+
+  /* Strona główna, sekcja „O mnie”: na telefonie bez zdjęcia */
+  .about-split--home .about-photo-panel {
+    display: none;
+  }
+}
+
+/* <picture> nie może psuć układu flex i wysokości portretu w % */
+.hero-portrait-wrap picture {
+  display: contents;
+}
+
+/* ================= SEKCJE MIESZCZĄ SIĘ NA EKRANIE ================= */
+/* --view = wysokość ekranu minus przyklejone menu */
+:root {
+  --vh-fit: 100vh;
+  --nav-h: 66px;
+  --sec-pad: clamp(40px, 7.5vh, 120px);
+  --view: calc(var(--vh-fit) - var(--nav-h));
+}
+
+@supports (height: 100svh) {
+  :root { --vh-fit: 100svh; }
+}
+
+@media (max-width: 760px) {
+  :root { --nav-h: 65px; }
+}
+
+/* Menu na komputerze: zawsze widoczne u góry */
+@media (min-width: 761px) {
+  html {
+    scroll-padding-top: calc(var(--nav-h) + 12px);
+  }
+
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 18px var(--frame-pad);
+    border-top: none;
+    background-color: rgba(12, 23, 38, 0.96);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .top-nav.is-scrolled {
+    box-shadow: 0 8px 24px rgba(4, 10, 18, 0.45);
+    border-bottom-color: transparent;
+  }
+
+  .hero-frame,
+  .page-hero-frame {
+    padding-top: calc(var(--nav-h) + 8px);
+  }
+}
+
+@media (min-width: 821px) {
+  .practice-frame,
+  .cases-frame,
+  .section-frame {
+    padding-top: var(--sec-pad);
+    padding-bottom: var(--sec-pad);
+  }
+
+  .contact-frame {
+    padding-top: var(--sec-pad);
+  }
+
+  /* Grafiki nie wyższe niż ekran; dosunięte do tekstu */
+  .practice-art,
+  .split-visual-square {
+    max-width: calc(var(--view) - 2 * var(--sec-pad));
+  }
+
+  .split-visual-portrait,
+  .case-feature-art,
+  .about-editorial-photo {
+    max-width: calc((var(--view) - 2 * var(--sec-pad)) * 0.8);
+  }
+
+  .practice-art,
+  .split-band .split-visual,
+  .case-feature .case-feature-art {
+    justify-self: end;
+  }
+
+  .split-band--reverse .split-visual,
+  .case-feature--reverse .case-feature-art {
+    justify-self: start;
+  }
+
+  /* Tekst przy zdjęciu: ten sam odstęp, gdy tekst jest po lewej i po prawej */
+  .split-copy,
+  .case-feature-body {
+    max-width: 46ch;
+  }
+
+  .split-copy p {
+    max-width: none;
+  }
+
+  .split-band--reverse .split-copy,
+  .case-feature--reverse .case-feature-body {
+    justify-self: end;
+  }
+
+  /* Wybrane sprawy: trzy karty + nagłówek + link w jednym ekranie */
+  .cases-frame .section-heading {
+    margin-bottom: clamp(24px, 4vh, 56px);
+  }
+
+  .cases-grid {
+    max-width: calc((var(--view) - 2 * var(--sec-pad) - 300px) * 2.4 + 2 * clamp(24px, 3.2vw, 40px));
+  }
+
+  .cases-cta {
+    margin-top: clamp(20px, 3.5vh, 48px);
+  }
+}
+
+/* Telefon: grafiki ozdobne niższe (3:2, przycięte), żeby blok grafika + tekst mieścił się na ekranie */
+@media (max-width: 820px) {
+  .practice-art,
+  .split-visual-square,
+  .split-visual-portrait,
+  .case-feature-art,
+  .case-art {
+    aspect-ratio: 3 / 2;
+  }
+
+  .case-art {
+    margin-bottom: 16px;
+  }
+
+  .cases-grid {
+    max-width: 440px;
+  }
+}
+
+/* Bez samotnej kreski między linkami poprzedni/następny a blokiem kontaktu */
+.closing-cta {
+  border-top: none;
+}
+
+/* Karty uprawnień: tekst wyśrodkowany na każdej szerokości */
+.credential-col {
+  text-align: center;
+}
+
+.credential-title::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ================= TEKST WYŚRODKOWANY WZGLĘDEM RAMKI (KAŻDA SZEROKOŚĆ) ================= */
+.practice-copy,
+.about-content,
+.split-copy,
+.case-feature-body,
+.about-editorial-copy,
+.two-col-cell,
+.editorial-row,
+.pillar-item,
+.contact-info-list,
+.contact-form-heading,
+.page-hero--split {
+  text-align: center;
+}
+
+.practice-copy p,
+.split-copy p,
+.page-hero--split .page-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-panel {
+  justify-content: center;
+}
+
+.about-rule {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.case-feature-meta,
+.editorial-more,
+.pillar-more,
+.split-link {
+  justify-content: center;
+}
+
+/* Symetryczne wcięcia, żeby środek tekstu był środkiem kolumny */
+.two-col-cell,
+.two-col-cell:first-child,
+.two-col-cell:last-child,
+.pillar-item,
+.pillar-item:first-child,
+.pillar-item:last-child {
+  padding-left: clamp(20px, 4vw, 56px);
+  padding-right: clamp(20px, 4vw, 56px);
+}
+
+@media (max-width: 820px) {
+  .pillar-item,
+  .pillar-item:first-child,
+  .pillar-item:last-child {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .two-col-cell,
+  .two-col-cell:first-child,
+  .two-col-cell:last-child {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Poprzedni / następny: wyśrodkowane także na komputerze, strzałka poza wyśrodkowaniem */
+.tree-nav-link,
+.tree-nav-link:last-child {
+  text-align: center;
+  align-items: center;
+}
+
+.tree-nav-arrow {
+  position: absolute;
+  margin-left: 8px;
+}
+
+/* Formularz kontaktowy wyśrodkowany także na komputerze */
+.field,
+.form-actions {
+  text-align: center;
+}
+
+.field-input,
+.field-textarea {
+  text-align: center;
+}
+
+/* Wybrane sprawy — korekta z pomiaru: karty tak duże, jak pozwala ekran.
+   K = wysokość wszystkiego poza grafiką (bez paddingu sekcji).
+   Strona główna (nagłówek + podpisy + link): K ≈ 250 px; strona Sprawy (same podpisy): K ≈ 125 px. */
+@media (min-width: 821px) {
+  .cases-grid {
+    max-width: calc((var(--view) - 2 * var(--sec-pad) - 125px) * 2.4 + 2 * clamp(24px, 3.2vw, 40px));
+  }
+
+  .cases-frame .section-heading ~ .cases-grid {
+    max-width: calc((var(--view) - 2 * var(--sec-pad) - 252px) * 2.4 + 2 * clamp(24px, 3.2vw, 40px));
+  }
+
+  /* Pełne tło menu: nic nie prześwituje spod paska */
+  .top-nav {
+    background-color: var(--navy-950);
+  }
+}
+
+@media (max-width: 760px) {
+  .top-nav {
+    background-color: var(--navy-950);
+  }
+}
+
+/* Inne branże (Sprawy): bez list jedna pod drugą.
+   Komputer: nagłówek z lewej, trzy tekstowe kafelki obok.
+   Telefon: kafelki obok siebie w poziomym pasku przewijanym palcem. */
+.pillars-grid--rail {
+  gap: 16px;
+}
+
+.pillars-grid--rail .pillar-item,
+.pillars-grid--rail .pillar-item:first-child,
+.pillars-grid--rail .pillar-item:last-child,
+.band--dark .pillars-grid--rail .pillar-item:not(:first-child) {
+  padding: 30px 24px 28px;
+  border: 1px solid var(--hairline-dark);
+  border-top: 2px solid var(--navy-accent);
+  background-color: rgba(245, 247, 250, 0.03);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.pillars-grid--rail .pillar-item:hover {
+  background-color: rgba(245, 247, 250, 0.06);
+}
+
+.pillars-grid--rail .pillar-copy {
+  max-width: 30ch;
+  margin: 0 auto;
+}
+
+@media (min-width: 821px) {
+  .industries {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 2.25fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .industries .section-header-center {
+    margin-bottom: 0;
+  }
+
+  .pillars-grid--rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 820px) {
+  .pillars-grid--rail {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-left: calc(var(--frame-pad) * -1);
+    margin-right: calc(var(--frame-pad) * -1);
+    padding: 0 var(--frame-pad) 6px;
+    scroll-padding-left: var(--frame-pad);
+    scrollbar-width: none;
+  }
+
+  .pillars-grid--rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pillars-grid--rail .pillar-item {
+    scroll-snap-align: start;
+  }
+}
+
+/* ================= HERO: PEŁNY EKRAN ================= */
+/* Portret w naturalnych kolorach na każdej szerokości */
+.hero-portrait {
+  filter: none;
+}
+
+@media (min-width: 761px) {
+  /* Hero zajmuje dokładnie cały ekran — następna sekcja nie wchodzi od dołu */
+  .hero-frame {
+    min-height: var(--vh-fit);
+  }
+
+  .hero-portrait {
+    height: 94%;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Telefon: hero też dokładnie na cały ekran (minimum 560 px) */
+  .hero-frame {
+    min-height: max(560px, var(--vh-fit));
+  }
+}
+
+/* ================= PODMENU: ZAKRES, SPRAWY ================= */
+.nav-sub-toggle {
+  display: none;
+}
+
+/* Komputer: lista rozwija się po najechaniu lub fokusie, tekst wyśrodkowany */
+@media (min-width: 761px) {
+  .nav-dropdown {
+    margin-top: 19px;
+    min-width: 300px;
+  }
+
+  .nav-dropdown::before {
+    top: -21px;
+    height: 21px;
+  }
+
+  .nav-dropdown a {
+    text-align: center;
+    padding: 11px 22px;
+  }
+
+  .nav-dropdown a::after {
+    display: none;
+  }
+
+  .nav-dropdown li {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+  }
+
+  .nav-item--has-menu:hover .nav-dropdown li,
+  .nav-item--has-menu:focus-within .nav-dropdown li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-item--has-menu:hover .nav-dropdown li:nth-child(2),
+  .nav-item--has-menu:focus-within .nav-dropdown li:nth-child(2) { transition-delay: 0.04s; }
+  .nav-item--has-menu:hover .nav-dropdown li:nth-child(3),
+  .nav-item--has-menu:focus-within .nav-dropdown li:nth-child(3) { transition-delay: 0.08s; }
+  .nav-item--has-menu:hover .nav-dropdown li:nth-child(4),
+  .nav-item--has-menu:focus-within .nav-dropdown li:nth-child(4) { transition-delay: 0.12s; }
+}
+
+/* Telefon: w pełnoekranowym menu przycisk ze strzałką rozwija podstrony */
+@media (max-width: 760px) {
+  .nav-list {
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  /* Wyśrodkowanie w pionie, ale bez ucinania góry, gdy lista się wydłuży */
+  .nav-list > li:first-child { margin-top: auto; }
+  .nav-list > li:last-child { margin-bottom: auto; }
+
+  .nav-item--has-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nav-trigger .nav-caret {
+    display: none;
+  }
+
+  /* Przycisk po prawej, a nazwa sekcji nadal na środku ekranu */
+  .nav-item--has-menu > .nav-trigger {
+    margin-left: 44px;
+  }
+
+  .nav-sub-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--ink-light-muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-sub-toggle::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .nav-item--has-menu.is-expanded .nav-sub-toggle::before {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  .nav-dropdown,
+  .nav-item--has-menu:hover .nav-dropdown,
+  .nav-item--has-menu:focus-within .nav-dropdown {
+    position: static;
+    flex-basis: 100%;
+    transform: none;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s var(--ease-out);
+  }
+
+  .nav-dropdown::before {
+    display: none;
+  }
+
+  .nav-item--has-menu.is-expanded .nav-dropdown {
+    grid-template-rows: 1fr;
+  }
+
+  /* Zwinięta lista nie zajmuje miejsca i nie łapie fokusu */
+  .nav-dropdown > li {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 0.35s;
+  }
+
+  .nav-item--has-menu.is-expanded .nav-dropdown > li {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .nav-dropdown a {
+    padding: 7px 12px;
+    font-size: 15px;
+    text-align: center;
+    white-space: normal;
+    background: none;
+  }
+
+  .nav-dropdown li:first-child a { padding-top: 4px; }
+  .nav-dropdown li:last-child a { padding-bottom: 14px; }
+
+  .nav-dropdown a[aria-current="page"] {
+    color: var(--ink-light);
+    background: none;
+  }
+}
+
+/* ================= KARTY UPRAWNIEŃ: WSPÓLNA SIATKA WIERSZY ================= */
+/* Każdy element karty siedzi we wspólnym wierszu (subgrid), więc różna długość
+   tekstu w jednej karcie nie przesuwa elementów w pozostałych. */
+.credentials-grid {
+  grid-template-rows: auto auto auto auto;
+  row-gap: 0;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .credential-col {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  /* Nazwa i kreska przy dole swojego wiersza: kreski w jednej linii */
+  .credential-title {
+    align-self: end;
+  }
+
+  .credential-line:first-of-type {
+    align-self: start;
+  }
+
+  .credential-line + .credential-line {
+    align-self: start;
+  }
+
+  /* Link zawsze na dole karty, w jednej linii z linkami obok */
+  .credential-col .text-link {
+    align-self: end;
+    justify-self: center;
+    margin-top: 22px;
+  }
+}
+
+/* Telefon: karty obok siebie w poziomym pasku zamiast jedna pod drugą */
+@media (max-width: 820px) {
+  .credentials-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    column-gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-left: calc(var(--frame-pad) * -1);
+    margin-right: calc(var(--frame-pad) * -1);
+    padding: 4px var(--frame-pad) 24px;
+    scroll-padding-left: var(--frame-pad);
+    scrollbar-width: none;
+  }
+
+  .credentials-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .credential-col {
+    scroll-snap-align: start;
+  }
+}
+
+/* ================= KAŻDA SEKCJA = JEDEN EKRAN ================= */
+/* Sekcja wypełnia ekran pod menu, treść na środku w pionie —
+   sąsiednie sekcje nie wchodzą w kadr. */
+main > section,
+footer#kontakt {
+  min-height: var(--view);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+main > section > .frame,
+footer#kontakt > .frame {
+  width: 100%;
+}
+
+/* Sekcja „O mnie” jest siatką — tylko wysokość */
+main > section.about-split {
+  display: grid;
+}
+
+/* Zakres: cztery obszary w jednej sekcji — każdy obszar to osobny ekran */
+main > section:has(.split-stack) {
+  display: block;
+}
+
+main > section:has(.split-stack) > .frame {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.split-stack .split-band {
+  min-height: var(--view);
+  padding-top: var(--sec-pad);
+  padding-bottom: var(--sec-pad);
+  align-content: center;
+}
+
+.split-stack .split-band + .split-band {
+  margin-top: 0;
+  padding-top: var(--sec-pad);
+}
+
+main > section.about-split {
+  min-height: var(--view);
+}
+
+/* Poprzedni / następny: lewa strzałka przed tekstem i w lewo, prawa za tekstem i w prawo.
+   Obie absolutne, więc nie wpływają na wyśrodkowanie tekstu. */
+.tree-nav-arrow--back {
+  margin-left: 0;
+  transform: translateX(calc(-100% - 10px));
+}
+
+.tree-nav-link:hover .tree-nav-arrow--back,
+.tree-nav-link:focus-visible .tree-nav-arrow--back,
+.tree-nav-link:active .tree-nav-arrow--back {
+  transform: translateX(calc(-100% - 14px));
+}
+
+/* Strzałki przypięte do krawędzi komórki (lewa ←, prawa →), na środku wysokości.
+   Tekst wyśrodkowany w pasie z równym marginesem z obu stron —
+   położenie strzałek nie zależy od długości tytułu. */
+.tree-nav-link,
+.tree-nav-link:last-child {
+  position: relative;
+  padding-left: clamp(26px, 4vw, 56px);
+  padding-right: clamp(26px, 4vw, 56px);
+}
+
+.tree-nav-title {
+  position: static;
+}
+
+.tree-nav-arrow,
+.tree-nav-arrow--back {
+  position: absolute;
+  top: 50%;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.tree-nav-arrow {
+  right: clamp(8px, 1.6vw, 24px);
+  left: auto;
+}
+
+.tree-nav-arrow--back {
+  left: clamp(8px, 1.6vw, 24px);
+  right: auto;
+}
+
+.tree-nav-link:hover .tree-nav-arrow,
+.tree-nav-link:focus-visible .tree-nav-arrow,
+.tree-nav-link:active .tree-nav-arrow {
+  transform: translate(4px, -50%);
+}
+
+.tree-nav-link:hover .tree-nav-arrow--back,
+.tree-nav-link:focus-visible .tree-nav-arrow--back,
+.tree-nav-link:active .tree-nav-arrow--back {
+  transform: translate(-4px, -50%);
+}
+
+@media (max-width: 760px) {
+  .tree-nav-title {
+    font-size: clamp(0.66rem, 3vw, 0.88rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .tree-nav-link,
+  .tree-nav-link:last-child {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tree-nav-link,
+  .tree-nav-link:last-child {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* ================= KOMPUTER: PEŁNA SZEROKOŚĆ, OGRANICZONA WYSOKOŚĆ ================= */
+/* Zamiast zwężać karty i grafiki (puste boki), zostawiamy im pełną szerokość
+   kolumn i ograniczamy tylko wysokość kadru; SVG przycina się, nie rozciąga. */
+@media (min-width: 821px) {
+  .cases-grid,
+  .cases-frame .section-heading ~ .cases-grid {
+    max-width: none;
+  }
+
+  .case-art {
+    max-height: calc(var(--view) - 2 * var(--sec-pad) - 125px);
+  }
+
+  .cases-frame .section-heading ~ .cases-grid .case-art {
+    max-height: calc(var(--view) - 2 * var(--sec-pad) - 252px);
+  }
+
+  .practice-art,
+  .split-visual-square,
+  .split-visual-portrait,
+  .case-feature-art,
+  .about-editorial-photo {
+    max-width: none;
+    max-height: calc(var(--view) - 2 * var(--sec-pad));
+    justify-self: stretch;
+  }
+
+  .split-band--reverse .split-visual,
+  .case-feature--reverse .case-feature-art,
+  .split-band .split-visual,
+  .case-feature .case-feature-art,
+  .practice-art {
+    justify-self: stretch;
+  }
+}
+
+/* Strzałka podmenu z oddechem od napisu (wcześniejsza reguła inline-block kasowała odstęp) */
+.nav-list > li > a.nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================= O MNIE: PAS UPRAWNIEŃ (zamiast kart) ================= */
+/* Trzy kolumny bez ramek, rozdzielone liniami; w każdej duży znak rozpoznawczy.
+   Wiersze wspólne (subgrid): długość tekstu w jednej kolumnie nie przesuwa pozostałych. */
+.creds-heading {
+  text-align: center;
+  margin-bottom: clamp(32px, 6vh, 64px);
+}
+
+.creds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  border-top: 1px solid var(--hairline-light);
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+.cred {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  justify-items: center;
+  text-align: center;
+  padding: clamp(32px, 5vh, 56px) clamp(16px, 2.5vw, 40px);
+  color: var(--ink-dark);
+  transition: background-color 0.3s ease;
+}
+
+.cred + .cred {
+  border-left: 1px solid var(--hairline-light);
+}
+
+.cred-label {
+  align-self: end;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--navy-accent);
+}
+
+.cred-figure {
+  align-self: center;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.4vw, 3.3rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--ink-dark);
+  transition: color 0.3s ease;
+}
+
+.cred-note {
+  align-self: start;
+  max-width: 32ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.cred-more {
+  align-self: end;
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+}
+
+.cred-arrow {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.cred:hover,
+.cred:focus-visible {
+  background-color: rgba(14, 27, 46, 0.03);
+  outline: none;
+}
+
+.cred:hover .cred-figure,
+.cred:focus-visible .cred-figure {
+  color: var(--navy-accent);
+}
+
+.cred:hover .cred-arrow,
+.cred:focus-visible .cred-arrow,
+.cred:active .cred-arrow {
+  transform: translateX(4px);
+}
+
+/* Telefon: kolumny obok siebie w poziomym pasku */
+@media (max-width: 820px) {
+  .creds {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-left: calc(var(--frame-pad) * -1);
+    margin-right: calc(var(--frame-pad) * -1);
+    padding: 0 var(--frame-pad);
+    scroll-padding-left: var(--frame-pad);
+    scrollbar-width: none;
+  }
+
+  .creds::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cred {
+    scroll-snap-align: start;
+    padding: 32px 20px;
+  }
+
+  .cred-figure {
+    font-size: 2.1rem;
+  }
+}
+
+/* ================= BLOKI TEKST + OBRAZ: CAŁY UKŁAD NA ŚRODKU STRONY ================= */
+/* Kolumny mają szerokość treści (akapit / obraz mieszczący się na ekranie),
+   a para jest wyśrodkowana — równe marginesy z lewej i prawej,
+   ten sam odstęp między tekstem a obrazem niezależnie od strony. */
+@media (min-width: 821px) {
+  .split-band {
+    --vis-w: min(calc(var(--view) - 2 * var(--sec-pad)), 52vw);
+    --copy-w: 50ch;
+    grid-template-columns: minmax(0, var(--vis-w)) minmax(0, var(--copy-w));
+    justify-content: center;
+  }
+
+  .split-band:has(.split-visual-portrait) {
+    --vis-w: min(calc((var(--view) - 2 * var(--sec-pad)) * 0.8), 46vw);
+  }
+
+  .split-band--reverse {
+    grid-template-columns: minmax(0, var(--copy-w)) minmax(0, var(--vis-w));
+  }
+
+  .split-band .split-visual,
+  .split-band--reverse .split-visual {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .split-band .split-copy,
+  .split-band--reverse .split-copy {
+    justify-self: stretch;
+    max-width: none;
+  }
+}
+
+/* ================= KONIEC PODSTRONY: WEZWANIE NA ŚRODKU W PIONIE ================= */
+.tree-nav-wrap {
+  padding-bottom: 0;
+}
+
+footer.band--dark:has(.closing-cta) {
+  min-height: calc(var(--view) - var(--tail-h, 0px));
+  display: flex;
+  flex-direction: column;
+}
+
+footer.band--dark:has(.closing-cta) > .footer-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+}
+
+/* Wezwanie dokładnie na środku między linią paska linków a linią stopki */
+.closing-cta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--sec-pad) 0;
+}
+
+.closing-cta-title {
+  margin-bottom: 26px;
+}
+
+/* ================= KOMPUTER: NAPIS PNLEGAL W MENU ================= */
+@media (min-width: 761px) {
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-bar {
+    display: block;
+    position: absolute;
+    left: var(--frame-pad);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    color: var(--ink-light);
+    transition: opacity 0.25s ease;
+  }
+
+  .nav-brand span {
+    color: var(--ink-light-muted);
+    font-weight: 300;
+  }
+
+  .nav-brand:hover,
+  .nav-brand:focus-visible {
+    opacity: 0.8;
+    outline: none;
+  }
+}
+
+/* 761–860 px: ciaśniejsze menu, żeby linki zostały w jednym wierszu obok napisu */
+@media (min-width: 761px) and (max-width: 860px) {
+  .nav-list {
+    flex-wrap: nowrap;
+    gap: 10px 18px;
+  }
+
+  .nav-list > li > a {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .nav-list > li > a.nav-trigger {
+    gap: 7px;
+  }
+}
+
+/* ================= ZAKRES PRAKTYKI: DUŻY OBRAZ, UKŁAD WYŚRODKOWANY ================= */
+/* Obraz tak duży, jak pozwala ekran (jak w blokach na podstronach), para tekst + obraz na środku. */
+@media (min-width: 821px) {
+  .practice-grid {
+    grid-template-columns: minmax(0, min(calc(var(--view) - 2 * var(--sec-pad)), 52vw)) minmax(0, 50ch);
+    justify-content: center;
+  }
+
+  .practice-art {
+    width: 100%;
+    max-height: none;
+    justify-self: stretch;
+  }
+
+  .practice-copy p {
+    max-width: none;
+  }
+
+  .split-visual-square,
+  .split-visual-portrait {
+    max-height: none;
+  }
+}
+
+/* Większy oddech między tekstem a obrazem w układach tekst + obraz */
+@media (min-width: 821px) {
+  .split-band,
+  .practice-grid {
+    column-gap: clamp(64px, 7vw, 140px);
+  }
+}
+
+/* ================= WYBRANE SPRAWY: WIĘKSZE KARTY ================= */
+/* Szersza ramka i mniejsze odstępy wokół nagłówka/linku, żeby grafiki były
+   w skali reszty strony, a sekcja nadal mieściła się na jednym ekranie. */
+@media (min-width: 821px) {
+  .cases-frame {
+    max-width: 1800px;
+    padding-top: clamp(28px, 4.5vh, 64px);
+    padding-bottom: clamp(28px, 4.5vh, 64px);
+  }
+
+  .cases-frame .section-heading {
+    margin-bottom: clamp(18px, 3vh, 40px);
+  }
+
+  .case-art {
+    margin-bottom: 16px;
+  }
+
+  .case-title {
+    margin-bottom: 6px;
+  }
+
+  .cases-cta {
+    margin-top: clamp(14px, 2.4vh, 32px);
+  }
+
+  .case-art {
+    max-height: calc(var(--view) - 2 * clamp(28px, 4.5vh, 64px) - var(--cases-k, 110px));
+  }
+
+  .cases-frame .section-heading ~ .cases-grid .case-art {
+    max-height: calc(var(--view) - 2 * clamp(28px, 4.5vh, 64px) - var(--cases-k-home, 210px));
+  }
+}
+
+/* Strona główna: kilka px zapasu dla kart spraw */
+@media (min-width: 821px) {
+  .cases-frame .section-heading ~ .cases-grid .case-art {
+    max-height: calc(var(--view) - 2 * clamp(28px, 4.5vh, 64px) - 222px);
+  }
+}
+
+/* ================= SEKCJE TROCHĘ WYŻSZE NIŻ EKRAN ================= */
+/* 112% ekranu pod menu: treść na środku, a między sekcjami oddech — płynniejsze przewijanie.
+   Hero zostaje równo na ekran, żeby napis i przycisk były widoczne od razu. */
+:root {
+  --sec-h: calc(var(--view) * 1.12);
+}
+
+main > section,
+footer#kontakt,
+main > section.about-split,
+.split-stack .split-band {
+  min-height: var(--sec-h);
+}
+
+footer.band--dark:has(.closing-cta) {
+  min-height: calc(var(--sec-h) - var(--tail-h, 0px));
+}
+
+/* ================= WYBRANE SPRAWY: PROPORCJE ODSTĘPÓW ================= */
+@media (min-width: 821px) {
+  .cases-frame {
+    max-width: 1640px;
+    padding-left: clamp(40px, 5vw, 96px);
+    padding-right: clamp(40px, 5vw, 96px);
+    padding-top: clamp(36px, 5.5vh, 72px);
+    padding-bottom: clamp(36px, 5.5vh, 72px);
+  }
+
+  .cases-grid {
+    gap: clamp(28px, 3vw, 56px);
+  }
+
+  .cases-frame .section-heading {
+    margin-bottom: clamp(28px, 4.5vh, 56px);
+  }
+
+  .case-art {
+    margin-bottom: 22px;
+  }
+
+  .case-title {
+    margin-bottom: 8px;
+  }
+
+  .cases-cta {
+    margin-top: clamp(28px, 4.5vh, 52px);
+  }
+
+  .case-art {
+    max-height: calc(var(--view) - 2 * clamp(36px, 5.5vh, 72px) - 120px);
+  }
+
+  .cases-frame .section-heading ~ .cases-grid .case-art {
+    max-height: calc(var(--view) - 2 * clamp(36px, 5.5vh, 72px) - 2 * clamp(28px, 4.5vh, 56px) - 178px);
+  }
+}
+
+/* ================= TEKST + OBRAZ: TRZY RÓWNE ODSTĘPY ================= */
+/* Lewa krawędź → obraz = obraz → tekst = tekst → prawa krawędź.
+   Siatka na pełną szerokość sekcji, kolumny o szerokości treści,
+   wolne miejsce rozdzielone po równo (space-evenly). */
+@media (min-width: 1100px) {
+  .practice-frame,
+  .section-frame:has(> .split-band),
+  .section-frame:has(> .split-stack) {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .practice-grid,
+  .split-band {
+    column-gap: 0;
+    justify-content: space-evenly;
+  }
+
+  /* Kolumna tekstu na szerokość akapitu (bez pustego zapasu po bokach) */
+  .practice-grid {
+    grid-template-columns: min(calc(var(--view) - 2 * var(--sec-pad)), 40vw) 44ch;
+  }
+
+  .split-band {
+    --copy-w: 44ch;
+  }
+
+  .split-band {
+    --vis-w: min(calc(var(--view) - 2 * var(--sec-pad)), 40vw);
+  }
+
+  .split-band:has(.split-visual-portrait) {
+    --vis-w: min(calc((var(--view) - 2 * var(--sec-pad)) * 0.8), 34vw);
+  }
+
+  .split-stack .split-band + .split-band {
+    border-top: none;
+  }
+}
+
+/* ================= WYBRANE SPRAWY: RÓWNE ODSTĘPY ================= */
+/* Lewa krawędź → karta = karta → karta = karta → prawa krawędź (space-evenly).
+   Grafika kwadratowa, wielkość wynika z wysokości ekranu (sekcja mieści się na ekranie). */
+@media (min-width: 821px) {
+  .cases-frame {
+    --case-h: calc(var(--view) - 2 * clamp(36px, 5.5vh, 72px) - 120px);
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .cases-frame:has(> .section-heading) {
+    --case-h: calc(var(--view) - 2 * clamp(36px, 5.5vh, 72px) - 2 * clamp(28px, 4.5vh, 56px) - 178px);
+  }
+
+  .cases-grid,
+  .cases-frame .section-heading ~ .cases-grid {
+    grid-template-columns: repeat(3, min(var(--case-h), 29vw));
+    justify-content: space-evenly;
+    column-gap: 0;
+    max-width: none;
+  }
+
+  .case-art,
+  .cases-frame .section-heading ~ .cases-grid .case-art {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+  }
+}
+
+/* ================= NAGŁÓWEK NA ŚRODKU MIĘDZY GRANICĄ SEKCJI A TREŚCIĄ ================= */
+/* Sekcja dzieli się na: strefa nagłówka | treść | strefa dolna.
+   Obie strefy mają równą wysokość, nagłówek i link stoją na ich środku —
+   odstęp nad nagłówkiem = odstęp pod nim (do zdjęć). */
+@media (min-width: 821px) {
+  #sprawy,
+  main > section:has(.creds) {
+    justify-content: stretch;
+  }
+
+  #sprawy > .cases-frame,
+  main > section:has(.creds) > .section-frame {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  #sprawy .section-heading,
+  .creds-heading {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 24px 0;
+  }
+
+  #sprawy .cases-cta {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 24px 0;
+  }
+
+  /* Strona O mnie: pod pasem uprawnień strefa tej samej wysokości co nad nim */
+  main > section:has(.creds) > .section-frame::after {
+    content: "";
+    flex: 1;
+  }
+}
+
+/* Bez stopki z danymi: blok kontaktu na stronie głównej bez dolnego marginesu pod nią */
+.contact-main {
+  margin-bottom: 0;
+}
+
+.contact-frame {
+  padding-bottom: var(--sec-pad);
+}
+
+footer.band--dark:has(.closing-cta) > .footer-frame {
+  padding-bottom: 0;
+}
+
+.contact-frame {
+  padding-top: var(--sec-pad);
+  padding-bottom: var(--sec-pad);
+}
+
+/* Siatka kart na pełną szerokość także w sekcji z nagłówkiem na środku (flex) —
+   inaczej marginesy auto zwężają ją do szerokości kart i znikają odstępy */
+@media (min-width: 821px) {
+  #sprawy .cases-grid {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* ================= HERO NA KOMPUTERZE: UKŁAD CENTRALNY ================= */
+/* Portret na środku na całą wysokość ekranu pod menu, napis wyśrodkowany na dole portretu */
+@media (min-width: 821px) {
+  .hero-stage {
+    flex: none;
+    height: calc(var(--vh-fit) - var(--nav-h) - 8px);
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: clamp(36px, 6vh, 72px);
+  }
+
+  .hero-portrait {
+    height: 96%;
+    max-width: none;
+  }
+
+  .hero-glow {
+    top: 50%;
+    width: min(1100px, 70vw);
+    height: min(1100px, 70vw);
+  }
+
+  .hero-scrim {
+    height: 46%;
+  }
+
+  .hero-kicker {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 3.6vw, 3.8rem);
+    margin-bottom: 30px;
+  }
+}
+
+/* Ostatni ekran podstrony nie potrzebuje zapasu 112% — nic pod nim nie ma,
+   więc wezwanie stoi na środku widocznego miejsca pod paskiem linków */
+footer.band--dark:has(.closing-cta) {
+  min-height: calc(var(--view) - var(--tail-h, 0px));
+}
+
+/* Menu mobilne: zwinięte podmenu nie zajmuje miejsca (zwijamy całą listę, nie pojedyncze wiersze) */
+@media (max-width: 760px) {
+  .nav-dropdown,
+  .nav-item--has-menu:hover .nav-dropdown,
+  .nav-item--has-menu:focus-within .nav-dropdown {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s var(--ease-out);
+  }
+
+  .nav-item--has-menu.is-expanded .nav-dropdown {
+    max-height: 24rem;
+  }
+
+  .nav-dropdown > li {
+    overflow: visible;
+  }
+}
+
+/* Menu mobilne: równe odstępy w rozwiniętym podmenu — od kreski pod nazwą sekcji
+   do pierwszej pozycji tyle samo, co między pozycjami i pod ostatnią */
+@media (max-width: 760px) {
+  .nav-dropdown a {
+    padding: 9px 12px;
+  }
+
+  .nav-dropdown li:first-child a { padding-top: 18px; }
+  .nav-dropdown li:last-child a { padding-bottom: 18px; }
+
+  /* Ramka wokół strzałki tylko przy obsłudze z klawiatury, nie po dotknięciu */
+  .nav-sub-toggle:focus {
+    outline: none;
+  }
+
+  .nav-sub-toggle:focus-visible {
+    outline: 1px solid var(--ink-light-muted);
+    outline-offset: 2px;
+  }
+}
+
+/* ================= O MNIE: UPRAWNIENIA NA TELEFONIE — TRZY PEŁNE WIERSZE ================= */
+/* Zamiast paska z uciętymi kartami: każdy wiersz to dwie kolumny obok siebie —
+   duży znak rozpoznawczy po lewej, opis i link po prawej. Wszystko widać od razu. */
+@media (max-width: 820px) {
+  .creds {
+    display: block;
+    overflow: visible;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+
+  .cred {
+    grid-row: auto;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 0;
+    align-items: center;
+    padding: 22px 0;
+  }
+
+  .cred + .cred {
+    border-left: none;
+    border-top: 1px solid var(--hairline-light);
+  }
+
+  .cred-figure {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+    padding: 0 10px;
+    font-size: clamp(1.35rem, 6.4vw, 1.9rem);
+    white-space: normal;
+    border-right: 1px solid var(--hairline-light);
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cred-label,
+  .cred-note,
+  .cred-more {
+    grid-column: 2;
+    padding: 0 12px;
+    align-self: auto;
+  }
+
+  .cred-label {
+    margin-bottom: 8px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+  }
+
+  .cred-note {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .cred-more {
+    margin-top: 12px;
+    font-size: 10px;
+    justify-content: center;
+  }
+
+  .creds-heading {
+    margin-bottom: 28px;
+  }
+}
+
+/* Strona O mnie: na telefonie sekcja „Perspektywa z drugiej strony” bez zdjęcia (jak na stronie głównej) */
+@media (max-width: 760px) {
+  .about-split .about-photo-panel {
+    display: none;
+  }
+}
+
+/* Pionowa kreska w tym samym miejscu w każdym wierszu */
+@media (max-width: 820px) {
+  .cred { justify-items: stretch; }
+  .cred-more { justify-self: center; }
+}
+
+/* Menu mobilne odrobinę większe */
+@media (max-width: 760px) {
+  .nav-list > li > a {
+    font-size: 25px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .nav-list > li > a[aria-current="page"] {
+    padding-bottom: 10px;
+  }
+
+  .nav-dropdown a {
+    font-size: 16px;
+  }
+}
+
+/* ================= CYTAT MIĘDZY SEKCJAMI: PAS, NIE CAŁY EKRAN ================= */
+/* Jedno zdanie na całą wysokość ekranu zostawia pustkę nad i pod nim —
+   cytat dostaje wysokość treści z równym, umiarkowanym odstępem u góry i u dołu */
+main > section:has(> .frame > .statement-band) {
+  min-height: 0;
+}
+
+main > section:has(> .frame > .statement-band) .statement-band {
+  padding: clamp(56px, 11vh, 120px) 0;
+}
+
+@media (max-width: 760px) {
+  main > section:has(> .frame > .statement-band) .statement-band {
+    padding: 64px 0;
+  }
+
+  .statement-quote {
+    font-size: 1.4rem;
+  }
+}
+
+/* ================= PRZEJŚCIA MIĘDZY SEKCJAMI: KARTKI ================= */
+/* Lenis: przewijanie liczy skrypt, więc natywne „smooth” musi być wyłączone */
+html.pn-smooth {
+  scroll-behavior: auto;
+}
+
+html.pn-smooth.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Każda warstwa jest pozycjonowana, więc późniejsza leży nad wcześniejszą */
+html.has-sheets .sheet,
+html.has-sheets main > *,
+html.has-sheets footer {
+  position: relative;
+}
+
+html.has-sheets .sheet--pin {
+  position: sticky;
+}
+
+/* Nowa kartka: zaokrąglony górny brzeg i cień rzucany na przykrywaną sekcję */
+html.has-sheets .sheet + .sheet,
+html.has-sheets main > .sheet:first-child,
+html.has-sheets footer {
+  border-top-left-radius: var(--sheet-r, 0px);
+  border-top-right-radius: var(--sheet-r, 0px);
+  box-shadow: 0 -18px 40px rgba(4, 10, 18, 0.28);
+}
+
+html.has-sheets .sheet {
+  z-index: 0;
+  overflow: clip;
+}
+
+html.has-sheets .sheet > * {
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* Przyciemnienie przykrywanej sekcji */
+.sheet-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-color: #050b14;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html:not(.has-sheets) .sheet-shade {
+  display: none;
+}
+
+/* ================= MOBILE: PRZYCISK KONTAKTU W PASKU NAWIGACJI ================= */
+@media (min-width: 761px) {
+  .nav-bar-actions {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-bar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    background-color: var(--navy-accent);
+    color: var(--ink-light);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, opacity 0.25s ease;
+  }
+
+  .nav-contact-btn:hover,
+  .nav-contact-btn:focus-visible {
+    background-color: var(--navy-accent-hover);
+    outline: none;
+  }
+
+  .top-nav.is-open .nav-contact-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-bar {
+    gap: 10px;
+  }
+
+  .nav-brand {
+    font-size: 13.5px;
+    letter-spacing: 0.2em;
+  }
+
+  .nav-bar-actions {
+    gap: 8px;
+  }
+
+  .nav-contact-btn {
+    padding: 8px 11px;
+    font-size: 9.5px;
     letter-spacing: 0.14em;
   }
 }
