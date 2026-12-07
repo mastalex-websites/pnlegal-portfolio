@@ -3971,60 +3971,6 @@ main > section:has(> .frame > .statement-band) .statement-band {
   }
 }
 
-/* ================= PRZEJŚCIA MIĘDZY SEKCJAMI: KARTKI ================= */
-/* Lenis: przewijanie liczy skrypt, więc natywne „smooth” musi być wyłączone */
-html.pn-smooth {
-  scroll-behavior: auto;
-}
-
-html.pn-smooth.lenis-stopped {
-  overflow: hidden;
-}
-
-/* Każda warstwa jest pozycjonowana, więc późniejsza leży nad wcześniejszą */
-html.has-sheets .sheet,
-html.has-sheets main > *,
-html.has-sheets footer {
-  position: relative;
-}
-
-html.has-sheets .sheet--pin {
-  position: sticky;
-}
-
-/* Nowa kartka: zaokrąglony górny brzeg i cień rzucany na przykrywaną sekcję */
-html.has-sheets .sheet + .sheet,
-html.has-sheets main > .sheet:first-child,
-html.has-sheets footer {
-  border-top-left-radius: var(--sheet-r, 0px);
-  border-top-right-radius: var(--sheet-r, 0px);
-  box-shadow: 0 -18px 40px rgba(4, 10, 18, 0.28);
-}
-
-html.has-sheets .sheet {
-  z-index: 0;
-  overflow: clip;
-}
-
-html.has-sheets .sheet > * {
-  transform-origin: 50% 100%;
-  will-change: transform;
-}
-
-/* Przyciemnienie przykrywanej sekcji */
-.sheet-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  background-color: #050b14;
-  opacity: 0;
-  pointer-events: none;
-}
-
-html:not(.has-sheets) .sheet-shade {
-  display: none;
-}
-
 /* ================= MOBILE: PRZYCISK KONTAKTU W PASKU NAWIGACJI ================= */
 @media (min-width: 761px) {
   .nav-bar-actions {
